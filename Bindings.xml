@@ -1,0 +1,6 @@
+<Bindings>
+    <Binding name="CLICK TrinketFlipSlot13:LeftButton" runOnUp="true" header="TRINKETFLIP" category="ADDONS">
+    </Binding>
+    <Binding name="CLICK TrinketFlipSlot14:LeftButton" runOnUp="true" category="ADDONS">
+    </Binding>
+</Bindings>
