@@ -27,6 +27,13 @@ ns.queue = queue
 local GetItemInfoInstant = (C_Item and C_Item.GetItemInfoInstant) or _G.GetItemInfoInstant
 local GetItemCooldown = (C_Item and C_Item.GetItemCooldown) or _G.GetItemCooldown
 local GetItemSpell = (C_Item and C_Item.GetItemSpell) or _G.GetItemSpell
+-- El cliente de Forever no tiene el global EquipItemByName: está en C_Item.
+local EquipItemByName = (C_Item and C_Item.EquipItemByName) or _G.EquipItemByName
+
+-- Cooldown de un objeto por su ID (la misma función que usa Forever Trinket Menu).
+function ns.ItemCooldown(id)
+    if GetItemCooldown then return GetItemCooldown(id) end
+end
 
 local function Changed(slot)
     if ns.OnSlotChanged then ns.OnSlotChanged(slot) end
@@ -129,7 +136,9 @@ end
 local function Send(id, slot, auto)
     local record = { id = id, auto = auto }
     sending[slot] = record
-    EquipItemByName(id, slot)
+    -- Si el juego lo rechaza, no se rompe nada: a los SEND_WAIT segundos cuenta
+    -- como no puesto.
+    if EquipItemByName then pcall(EquipItemByName, id, slot) end
     Changed(slot)
     C_Timer.After(SEND_WAIT, function()
         if sending[slot] ~= record then return end

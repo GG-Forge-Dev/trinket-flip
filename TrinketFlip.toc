@@ -5,7 +5,7 @@
 ## Notes-esMX: Cambia de abalorio en un clic, guarda el cambio para después del combate y rota los que usas. Ligero.
 ## Notes-ptBR: Troque de berloque num clique, deixe a troca para depois do combate e faça a rotação dos que você usa. Leve.
 ## Author: GG Forge
-## Version: 0.1.0
+## Version: 0.1.1
 ## IconTexture: Interface\AddOns\TrinketFlip\Media\Icon
 ## X-Website: https://gg-forge.com
 ## X-License: MIT

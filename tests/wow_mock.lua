@@ -216,7 +216,7 @@ end
 -- WOW.items[id] = { name =, loc = "INVTYPE_TRINKET", spell = spellID }
 -- WOW.worn[ranura] = id; WOW.bags[bolsa][hueco] = id; WOW.cd[id] = { inicio, duración }
 -- WOW.auras[spellID] = fin del efecto; WOW.castEnd = fin del hechizo en curso (s)
--- WOW.equips: llamadas a EquipItemByName; con WOW.refuseEquip el juego no lo pone.
+-- WOW.equips: llamadas a C_Item.EquipItemByName; con WOW.refuseEquip el juego no lo pone.
 -- WOW.SECRET hace de valor secreto: compararlo con un número da error, como en el juego.
 WOW.items, WOW.worn, WOW.bags, WOW.cd, WOW.auras, WOW.equips = {}, {}, { [0] = {} }, {}, {}, {}
 WOW.SECRET = {}
@@ -233,7 +233,6 @@ end
 C_Container = {
     GetContainerNumSlots = function(bag) return WOW.bags[bag] and 16 or 0 end,
     GetContainerItemID = function(bag, slot) return WOW.bags[bag] and WOW.bags[bag][slot] end,
-    GetContainerItemCooldown = function(bag, slot) return Cooldown(WOW.bags[bag] and WOW.bags[bag][slot]) end,
 }
 C_Item = {
     GetItemInfoInstant = function(id)
@@ -268,7 +267,8 @@ function IsShiftKeyDown() return WOW.shift == true end
 
 -- Pone el objeto: el que había vuelve al hueco de la bolsa. Empieza un cooldown
 -- de 30 s si le quedaba menos. El evento lo lanza el test (el juego tarda).
-function EquipItemByName(id, slot)
+-- Como en el cliente de Forever, solo existe C_Item.EquipItemByName: no hay global.
+function C_Item.EquipItemByName(id, slot)
     table.insert(WOW.equips, { id = id, slot = slot })
     if WOW.refuseEquip then return end
     for _, bag in pairs(WOW.bags) do
